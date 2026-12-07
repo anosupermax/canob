@@ -113,6 +113,47 @@
     </div>
 </section>
 
+<section class="section-padding">
+    <div style="max-width:80rem;margin:0 auto;padding:0 1rem;">
+        <div style="display:grid;gap:2rem;align-items:end;margin-bottom:2rem;" class="lg:grid-cols-2">
+            <div class="reveal">
+                <div style="display:inline-flex;align-items:center;background:rgba(11,61,145,0.08);color:#0B3D91;border-radius:9999px;padding:0.38rem 0.9rem;font-size:0.76rem;font-weight:700;margin-bottom:1rem;">Our services</div>
+                <h2 class="section-title" style="margin-bottom:0;">Seven services. One coordinated journey.</h2>
+            </div>
+            <p class="reveal" style="color:#64748b;line-height:1.8;margin:0;max-width:34rem;">From visa advice and flight bookings to hotels, transfers, tours, insurance, and study abroad support, we cover the details that make travel easier.</p>
+        </div>
+
+        @php
+            $homeServices = [
+                ['id' => 'visa-advisory', 'title' => 'Visa Advisory Services', 'text' => 'Understand requirements, prepare documents, and approach your application with clarity.', 'icon' => 'visa'],
+                ['id' => 'flight-reservations', 'title' => 'Flight Reservations', 'text' => 'Compare routes, fares, and schedules for domestic and international travel.', 'icon' => 'flight'],
+                ['id' => 'hotel-reservations', 'title' => 'Hotel Reservations', 'text' => 'Find accommodation that fits your location, budget, and travel style.', 'icon' => 'hotel'],
+                ['id' => 'airport-transfers', 'title' => 'Airport Transfers', 'text' => 'Arrange reliable pickups and drop-offs around your flight schedule.', 'icon' => 'transfer'],
+                ['id' => 'tour-packages', 'title' => 'Tour Packages', 'text' => 'Curated itineraries for holidays, getaways, family trips, and groups.', 'icon' => 'tour'],
+                ['id' => 'travel-insurance', 'title' => 'Travel Insurance', 'text' => 'Guidance on cover that protects your trip against the unexpected.', 'icon' => 'insurance'],
+                ['id' => 'study-abroad-visa', 'title' => 'Study Abroad Visa Processing', 'text' => 'Support with documentation, applications, and travel plans for study.', 'icon' => 'student'],
+            ];
+        @endphp
+
+        <div style="display:grid;gap:1.1rem;" class="sm:grid-cols-2 lg:grid-cols-3">
+            @foreach($homeServices as $service)
+                <a href="{{ route('services') }}#{{ $service['id'] }}" class="home-service-card reveal" style="display:block;text-decoration:none;background:white;border:1px solid rgba(7,27,51,0.06);border-radius:1rem;padding:1.35rem;box-shadow:0 12px 30px rgba(7,27,51,0.04);">
+                    <div style="width:2.6rem;height:2.6rem;border-radius:0.8rem;background:rgba(11,61,145,0.07);display:flex;align-items:center;justify-content:center;margin-bottom:0.9rem;color:#0B3D91;">
+                        <x-service-icon name="{{ $service['icon'] }}" style="width:1.2rem;height:1.2rem;" />
+                    </div>
+                    <h3 style="font-size:0.95rem;font-weight:800;color:#0A1628;margin:0 0 0.45rem;line-height:1.4;">{{ $service['title'] }}</h3>
+                    <p style="color:#64748b;font-size:0.82rem;line-height:1.7;margin:0;">{{ $service['text'] }}</p>
+                    <span class="home-service-card__more" style="display:inline-flex;align-items:center;gap:0.35rem;margin-top:0.85rem;color:#0B3D91;font-size:0.76rem;font-weight:700;">Learn more <svg style="width:0.8rem;height:0.8rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></span>
+                </a>
+            @endforeach
+        </div>
+
+        <div style="text-align:center;margin-top:2rem;" class="reveal">
+            <a href="{{ route('services') }}" class="btn-primary">Explore all services</a>
+        </div>
+    </div>
+</section>
+
 <section class="section-padding home-journeys">
     <div style="max-width:80rem;margin:0 auto;padding:0 1rem;">
         <div class="home-journeys__intro reveal">
@@ -257,6 +298,10 @@
     .home-hero__overlay {
         background: linear-gradient(90deg, rgba(7,27,51,0.86) 0%, rgba(7,27,51,0.72) 45%, rgba(7,27,51,0.35) 100%);
     }
+
+    .home-service-card { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
+    .home-service-card:hover { border-color: rgba(11,61,145,0.18) !important; box-shadow: 0 18px 40px rgba(7,27,51,0.09) !important; }
+    .home-service-card:hover .home-service-card__more { color: #072961; }
 
     @media (max-width: 640px) {
         .home-hero__overlay {
